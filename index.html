@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="theme-color" content="#171311">
+  <meta name="description" content="Kızıl Sakal Sandviç — sandviç, köfte ve döner. Kadıköy, Ataşehir, Bursa ve Eskişehir.">
+  <title>Kızıl Sakal Sandviç</title>
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#171311;
+      --ink-2:#241d19;
+      --paper:#f4efe7;
+      --paper-2:#e8dfd2;
+      --red:#c64031;
+      --red-deep:#8d271f;
+      --copper:#d96c45;
+      --cream:#fff8ed;
+      --line:rgba(23,19,17,.16);
+      --line-light:rgba(255,248,237,.18);
+      --radius:26px;
+      --container:min(1240px,calc(100vw - 48px));
+      --shadow:0 28px 80px rgba(32,21,16,.16);
+      --ease:cubic-bezier(.2,.72,.18,1);
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:var(--ink)}
+    body{
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:"Manrope",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      font-size:16px;
+      line-height:1.55;
+      overflow-x:hidden;
+      text-rendering:optimizeLegibility;
+      -webkit-font-smoothing:antialiased;
+    }
+    body.menu-open{overflow:hidden}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit;color:inherit}
+    img{display:block;max-width:100%}
+    ::selection{background:var(--red);color:#fff}
+
+    .grain{
+      position:fixed;
+      inset:0;
+      z-index:100;
+      pointer-events:none;
+      opacity:.055;
+      mix-blend-mode:multiply;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");
+    }
+
+    .loader{
+      position:fixed;
+      inset:0;
+      z-index:300;
+      display:grid;
+      place-items:center;
+      background:var(--ink);
+      color:var(--cream);
+      transition:transform .9s var(--ease),visibility .9s;
+    }
+    .loader.done{transform:translateY(-100%);visibility:hidden}
+    .loader-inner{width:min(420px,calc(100vw - 56px));text-align:center}
+    .loader-logo{width:116px;margin:0 auto 28px;border-radius:18px;filter:saturate(.92) contrast(1.03)}
+    .loader-copy{font-family:"Bricolage Grotesque",sans-serif;font-size:14px;letter-spacing:.18em;text-transform:uppercase;opacity:.72}
+    .loader-track{height:2px;background:rgba(255,255,255,.12);margin-top:18px;overflow:hidden}
+    .loader-bar{height:100%;width:0;background:var(--copper);animation:load 1.15s var(--ease) forwards}
+    @keyframes load{to{width:100%}}
+
+    .site-header{
+      position:fixed;
+      inset:0 0 auto;
+      z-index:80;
+      transition:background .35s,border-color .35s,transform .35s;
+      border-bottom:1px solid transparent;
+    }
+    .site-header.scrolled{
+      background:rgba(244,239,231,.88);
+      border-color:var(--line);
+      backdrop-filter:blur(18px);
+      -webkit-backdrop-filter:blur(18px);
+    }
+    .nav{
+      width:var(--container);
+      height:88px;
+      margin:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:28px;
+    }
+    .brand{display:flex;align-items:center;gap:14px;min-width:max-content}
+    .brand img{width:63px;height:63px;object-fit:cover;border-radius:14px;box-shadow:0 10px 24px rgba(23,19,17,.12)}
+    .brand-text{font-family:"Bricolage Grotesque",sans-serif;line-height:1}
+    .brand-text strong{display:block;font-size:17px;letter-spacing:.04em}
+    .brand-text span{display:block;margin-top:7px;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;opacity:.58}
+    .nav-links{display:flex;align-items:center;gap:30px;font-size:13px;font-weight:700;letter-spacing:.04em}
+    .nav-links a{position:relative;padding:10px 0}
+    .nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:5px;height:1px;background:var(--red);transition:right .3s var(--ease)}
+    .nav-links a:hover::after{right:0}
+    .nav-cta,.button{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      min-height:48px;
+      padding:0 20px;
+      border-radius:999px;
+      border:1px solid var(--ink);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      cursor:pointer;
+      transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s;
+    }
+    .nav-cta{background:var(--ink);color:var(--cream)}
+    .nav-cta:hover,.button:hover{transform:translateY(-2px)}
+    .button.dark{background:var(--ink);color:var(--cream)}
+    .button.light{border-color:rgba(255,248,237,.5);color:var(--cream)}
+    .button.light:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+    .button.red{background:var(--red);border-color:var(--red);color:#fff}
+    .button svg,.nav-cta svg{width:17px;height:17px}
+    .menu-toggle{display:none;width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:transparent;position:relative;cursor:pointer}
+    .menu-toggle span{position:absolute;left:13px;right:13px;height:1px;background:var(--ink);transition:.3s var(--ease)}
+    .menu-toggle span:first-child{top:18px}.menu-toggle span:last-child{top:26px}
+    .menu-open .menu-toggle span:first-child{top:22px;transform:rotate(45deg)}
+    .menu-open .menu-toggle span:last-child{top:22px;transform:rotate(-45deg)}
+
+    .mobile-panel{
+      position:fixed;
+      inset:0;
+      z-index:70;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:112px 30px 44px;
+      background:var(--paper);
+      transform:translateY(-105%);
+      transition:transform .65s var(--ease);
+    }
+    .menu-open .mobile-panel{transform:translateY(0)}
+    .mobile-panel a{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(34px,11vw,60px);font-weight:600;line-height:1.18;border-bottom:1px solid var(--line);padding:13px 0}
+    .mobile-meta{margin-top:auto;display:flex;justify-content:space-between;gap:20px;font-size:12px;opacity:.65}
+
+    .hero{
+      min-height:100svh;
+      position:relative;
+      display:flex;
+      align-items:center;
+      padding:132px 0 64px;
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 90% 10%,rgba(217,108,69,.2),transparent 32%),
+        var(--paper);
+    }
+    .hero::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background-image:linear-gradient(to right,transparent 0,transparent calc(100% - 1px),rgba(23,19,17,.05) calc(100% - 1px)),linear-gradient(to bottom,transparent 0,transparent calc(100% - 1px),rgba(23,19,17,.05) calc(100% - 1px));
+      background-size:72px 72px;
+      mask-image:linear-gradient(to bottom,black,transparent 84%);
+      pointer-events:none;
+    }
+    .hero-grid{
+      width:var(--container);
+      margin:auto;
+      display:grid;
+      grid-template-columns:minmax(0,1.02fr) minmax(380px,.98fr);
+      align-items:center;
+      gap:clamp(48px,7vw,110px);
+      position:relative;
+      z-index:2;
+    }
+    .hero-grid > *{min-width:0}
+    .eyebrow{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:var(--red-deep);
+      margin-bottom:24px;
+    }
+    .eyebrow::before{content:"";width:40px;height:1px;background:currentColor}
+    .hero-title{
+      margin:0;
+      max-width:760px;
+      font-family:"Bricolage Grotesque",sans-serif;
+      font-size:clamp(58px,7.6vw,116px);
+      font-weight:600;
+      letter-spacing:-.062em;
+      line-height:.88;
+      text-wrap:balance;
+    }
+    .hero-title em{font-style:normal;color:var(--red);display:block}
+    .hero-copy{max-width:560px;margin:30px 0 0;font-size:clamp(16px,1.45vw,20px);line-height:1.65;color:rgba(23,19,17,.72)}
+    .hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:34px}
+    .hero-note{display:flex;align-items:center;gap:12px;margin-top:42px;font-size:12px;font-weight:700;letter-spacing:.02em;color:rgba(23,19,17,.62)}
+    .hero-note svg{width:22px;height:22px;color:var(--red)}
+
+    .hero-visual{position:relative;min-height:660px;display:grid;place-items:center}
+    .hero-disc{
+      position:absolute;
+      width:min(560px,42vw);
+      aspect-ratio:1;
+      border-radius:50%;
+      background:var(--red);
+      right:-6%;
+      top:9%;
+      box-shadow:0 40px 90px rgba(120,39,27,.2);
+    }
+    .hero-card{
+      position:relative;
+      width:min(470px,37vw);
+      aspect-ratio:.73;
+      border-radius:180px 180px 28px 28px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      transform:rotate(3deg);
+      will-change:transform;
+      background:#d2a370;
+    }
+    .hero-card::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(23,19,17,.35),transparent 48%);pointer-events:none}
+    .hero-card img{width:100%;height:100%;object-fit:cover;object-position:center 42%;transform:scale(1.05)}
+    .hero-stamp{
+      position:absolute;
+      left:-18px;
+      bottom:70px;
+      width:138px;
+      height:138px;
+      border-radius:50%;
+      background:var(--cream);
+      border:1px solid var(--line);
+      display:grid;
+      place-items:center;
+      text-align:center;
+      transform:rotate(-9deg);
+      box-shadow:0 20px 45px rgba(23,19,17,.14);
+      z-index:4;
+    }
+    .hero-stamp strong{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;line-height:1.05}
+    .hero-stamp span{display:block;margin-top:6px;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+    .hero-number{
+      position:absolute;
+      right:-2px;
+      bottom:18px;
+      font-family:"Bricolage Grotesque",sans-serif;
+      font-size:13px;
+      font-weight:700;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      writing-mode:vertical-rl;
+    }
+    .scroll-hint{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;opacity:.48}
+    .scroll-hint i{width:34px;height:1px;background:currentColor;display:block}
+
+    .ticker{background:var(--ink);color:var(--cream);overflow:hidden;border-top:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08)}
+    .ticker-track{display:flex;width:max-content;animation:ticker 25s linear infinite;padding:18px 0}
+    .ticker-item{display:flex;align-items:center;gap:26px;padding-right:26px;font-family:"Bricolage Grotesque",sans-serif;font-size:14px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+    .ticker-dot{width:7px;height:7px;border-radius:50%;background:var(--copper)}
+    @keyframes ticker{to{transform:translateX(-50%)}}
+
+    section{position:relative}
+    .section-shell{width:var(--container);margin:auto}
+    .section-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.46fr);gap:60px;align-items:end;margin-bottom:56px}
+    .section-kicker{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:18px}
+    .section-title{margin:0;font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(43px,5.6vw,82px);line-height:.96;letter-spacing:-.05em;font-weight:600;text-wrap:balance}
+    .section-intro{margin:0;color:rgba(23,19,17,.64);font-size:15px;line-height:1.75}
+
+    .menu-section{padding:120px 0;background:var(--paper)}
+    .menu-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:34px}
+    .menu-tab{border:1px solid var(--line);background:transparent;border-radius:999px;padding:12px 18px;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;transition:.3s}
+    .menu-tab.active,.menu-tab:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+    .menu-list{border-top:1px solid var(--line)}
+    .menu-row{
+      display:grid;
+      grid-template-columns:58px minmax(190px,.58fr) minmax(260px,1fr) auto;
+      gap:28px;
+      align-items:center;
+      padding:27px 0;
+      border-bottom:1px solid var(--line);
+      transition:padding .3s var(--ease),opacity .25s;
+    }
+    .menu-row:hover{padding-left:12px}
+    .menu-row.hidden{display:none}
+    .menu-index{font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--red)}
+    .menu-name{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(23px,2.3vw,34px);line-height:1.08;font-weight:600;letter-spacing:-.03em}
+    .menu-desc{font-size:13px;color:rgba(23,19,17,.62);line-height:1.7}
+    .menu-tag{font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:9px 12px;white-space:nowrap}
+
+    .feature-stage{background:var(--ink);color:var(--cream);padding:120px 0;overflow:hidden}
+    .feature-stage::before{content:"KIZIL";position:absolute;top:-34px;right:-20px;font-family:"Bricolage Grotesque",sans-serif;font-size:min(28vw,390px);font-weight:700;line-height:1;letter-spacing:-.08em;color:rgba(255,255,255,.025);pointer-events:none}
+    .feature-grid{width:var(--container);margin:auto;display:grid;grid-template-columns:.84fr 1.16fr;gap:clamp(46px,7vw,110px);align-items:center}
+    .feature-copy{position:relative;z-index:2}
+    .feature-title{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(50px,6.5vw,94px);font-weight:600;line-height:.9;letter-spacing:-.055em;margin:0;text-wrap:balance}
+    .feature-title span{color:var(--copper)}
+    .feature-copy p{max-width:520px;color:rgba(255,248,237,.65);font-size:16px;line-height:1.8;margin:28px 0 0}
+    .craft-points{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:38px}
+    .craft-point{padding:20px 0;border-top:1px solid var(--line-light)}
+    .craft-point strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:24px;font-weight:600;letter-spacing:-.03em}
+    .craft-point span{display:block;margin-top:5px;font-size:11px;letter-spacing:.06em;color:rgba(255,248,237,.5)}
+    .feature-gallery{display:grid;grid-template-columns:1fr .74fr;grid-template-rows:260px 260px;gap:14px;position:relative}
+    .feature-image{overflow:hidden;border-radius:18px;background:#30231f;position:relative}
+    .feature-image:nth-child(1){grid-row:1/3}
+    .feature-image img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+    .feature-image:hover img{transform:scale(1.045)}
+    .feature-image:nth-child(1) img{object-position:center}
+    .feature-image:nth-child(2) img{object-position:center 55%}
+    .feature-image:nth-child(3) img{object-position:center}
+    .photo-label{position:absolute;left:14px;bottom:14px;background:rgba(23,19,17,.76);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:8px 11px;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(8px)}
+
+    .story-section{padding:124px 0 110px;background:var(--cream)}
+    .story-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(48px,8vw,120px);align-items:center}
+    .story-visual{position:relative;min-height:650px}
+    .story-main{position:absolute;inset:0 15% 10% 0;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+    .story-main img{width:100%;height:100%;object-fit:cover}
+    .story-small{position:absolute;width:46%;right:0;bottom:0;border:10px solid var(--cream);border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(23,19,17,.18)}
+    .story-small img{aspect-ratio:1.05;object-fit:cover}
+    .story-mark{position:absolute;top:30px;right:4%;width:110px;height:110px;background:var(--red);color:white;border-radius:50%;display:grid;place-items:center;text-align:center;transform:rotate(9deg);font-family:"Bricolage Grotesque",sans-serif;font-size:13px;font-weight:700;line-height:1.12;padding:12px}
+    .story-copy .section-title{font-size:clamp(46px,5.3vw,78px)}
+    .story-copy p{color:rgba(23,19,17,.65);font-size:16px;line-height:1.85;margin:26px 0 0;max-width:560px}
+    .quote{margin:34px 0 0;padding:25px 0 0;border-top:1px solid var(--line);font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(23px,2.5vw,33px);line-height:1.25;letter-spacing:-.035em}
+    .quote-credit{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:11px;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--red)}
+    .quote-credit::before{content:"";width:30px;height:1px;background:currentColor}
+
+    .branch-section{padding:120px 0;background:var(--paper)}
+    .branch-layout{display:grid;grid-template-columns:.38fr .62fr;gap:44px;align-items:start}
+    .branch-tabs{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+    .branch-tab{appearance:none;text-align:left;border:0;border-bottom:1px solid var(--line);background:transparent;padding:24px 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;transition:.3s}
+    .branch-tab strong{font-family:"Bricolage Grotesque",sans-serif;font-size:28px;font-weight:600;letter-spacing:-.035em}
+    .branch-tab span{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:rgba(23,19,17,.45)}
+    .branch-tab i{width:9px;height:9px;border-radius:50%;border:1px solid var(--red);transition:.3s}
+    .branch-tab.active{padding-left:14px;color:var(--red)}
+    .branch-tab.active i{background:var(--red)}
+    .branch-card{background:var(--ink);color:var(--cream);border-radius:var(--radius);padding:clamp(34px,5vw,72px);min-height:480px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .branch-card::before{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-120px;top:-100px;box-shadow:0 0 0 55px rgba(255,255,255,.022),0 0 0 110px rgba(255,255,255,.018)}
+    .branch-city{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(54px,7vw,100px);line-height:.9;letter-spacing:-.06em;font-weight:600;position:relative}
+    .branch-no{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--copper);margin-bottom:16px}
+    .branch-bottom{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;position:relative}
+    .branch-address{font-size:15px;line-height:1.75;color:rgba(255,248,237,.66);max-width:440px}
+    .branch-phone{display:block;margin-top:13px;font-family:"Bricolage Grotesque",sans-serif;font-size:25px;font-weight:600;letter-spacing:-.03em;color:var(--cream)}
+    .branch-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+
+    .social-strip{background:var(--red);color:#fff;overflow:hidden}
+    .social-inner{width:var(--container);margin:auto;display:grid;grid-template-columns:.85fr 1.15fr;align-items:center;gap:70px;padding:90px 0}
+    .social-title{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(50px,6.4vw,94px);font-weight:600;line-height:.9;letter-spacing:-.06em;margin:0}
+    .social-right{display:flex;align-items:center;justify-content:space-between;gap:34px;border-top:1px solid rgba(255,255,255,.28);padding-top:24px}
+    .social-handle{font-size:clamp(20px,2.4vw,32px);font-family:"Bricolage Grotesque",sans-serif;font-weight:600}
+    .social-arrow{width:62px;height:62px;border:1px solid rgba(255,255,255,.4);border-radius:50%;display:grid;place-items:center;transition:.3s}
+    .social-arrow:hover{background:#fff;color:var(--red);transform:rotate(-8deg)}
+    .social-arrow svg{width:24px;height:24px}
+
+    footer{background:var(--ink);color:var(--cream);padding:72px 0 30px}
+    .footer-top{width:var(--container);margin:auto;display:grid;grid-template-columns:1.1fr .7fr .7fr;gap:50px;padding-bottom:60px;border-bottom:1px solid var(--line-light)}
+    .footer-brand img{width:112px;border-radius:18px;margin-bottom:24px}
+    .footer-brand p{max-width:420px;color:rgba(255,248,237,.53);font-size:13px;line-height:1.8}
+    .footer-col h4{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper);margin:0 0 20px}
+    .footer-col a{display:block;width:max-content;margin:10px 0;font-size:14px;color:rgba(255,248,237,.72);transition:.25s}
+    .footer-col a:hover{color:#fff;transform:translateX(3px)}
+    .footer-bottom{width:var(--container);margin:0 auto;padding-top:26px;display:flex;justify-content:space-between;gap:24px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,248,237,.38)}
+
+    [data-reveal]{opacity:0;transform:translateY(34px);transition:opacity .85s var(--ease),transform .85s var(--ease)}
+    [data-reveal].visible{opacity:1;transform:none}
+    [data-reveal-delay="1"]{transition-delay:.1s}
+    [data-reveal-delay="2"]{transition-delay:.2s}
+    [data-reveal-delay="3"]{transition-delay:.3s}
+
+    @media (max-width:1050px){
+      :root{--container:min(100% - 36px,920px)}
+      .nav-links{display:none}.menu-toggle{display:block}.nav-cta{display:none}
+      .hero-grid{grid-template-columns:1fr .85fr;gap:36px}.hero-visual{min-height:560px}.hero-card{width:min(390px,40vw)}.hero-disc{width:min(470px,45vw)}
+      .section-heading{grid-template-columns:1fr;gap:20px}.section-intro{max-width:620px}
+      .feature-grid,.story-grid{gap:48px}
+      .branch-layout{grid-template-columns:.42fr .58fr}
+      .branch-bottom{grid-template-columns:1fr}.branch-actions{justify-content:flex-start}
+      .footer-top{grid-template-columns:1fr .6fr .6fr}
+    }
+
+    @media (max-width:780px){
+      :root{--container:calc(100vw - 28px);--radius:20px}
+      .nav{height:76px}.brand img{width:50px;height:50px}.brand-text strong{font-size:14px}.brand-text span{font-size:8px}.menu-toggle{width:44px;height:44px}
+      .hero{padding:116px 0 48px;min-height:auto}.hero-grid{grid-template-columns:minmax(0,1fr);gap:42px}.hero-title{font-size:clamp(54px,16vw,78px);max-width:650px}.hero-copy{font-size:15px}.hero-note{margin-top:28px}
+      .hero-visual{min-height:500px}.hero-card{width:min(390px,86vw);height:500px;aspect-ratio:auto}.hero-disc{width:86vw;right:-15%;top:4%}.hero-stamp{left:0;bottom:34px;width:116px;height:116px}.hero-number{right:7px}.scroll-hint{display:none}
+      .ticker-track{padding:14px 0}.ticker-item{font-size:11px}
+      .menu-section,.feature-stage,.story-section,.branch-section{padding:84px 0}.section-heading{margin-bottom:38px}.section-title{font-size:clamp(42px,13vw,64px)}
+      .menu-row{grid-template-columns:38px 1fr auto;gap:14px;padding:22px 0}.menu-desc{grid-column:2/4}.menu-tag{font-size:8px;padding:7px 9px}
+      .feature-grid,.story-grid{grid-template-columns:1fr}.feature-title{font-size:clamp(50px,14vw,76px)}.feature-gallery{order:-1;grid-template-columns:1fr 1fr;grid-template-rows:330px 180px}.feature-image:nth-child(1){grid-column:1/3;grid-row:auto}.craft-points{grid-template-columns:1fr 1fr}
+      .story-visual{min-height:500px}.story-main{inset:0 10% 8% 0}.story-small{width:48%;border-width:7px}.story-mark{width:88px;height:88px;top:18px;font-size:11px}
+      .branch-layout{grid-template-columns:1fr}.branch-tabs{display:grid;grid-template-columns:1fr 1fr}.branch-tab{padding:18px 10px 18px 0}.branch-tab strong{font-size:22px}.branch-tab.active{padding-left:8px}.branch-card{min-height:430px;padding:34px 26px}.branch-actions{width:100%}.branch-actions .button{flex:1}
+      .social-inner{grid-template-columns:1fr;gap:44px;padding:70px 0}.social-title{font-size:clamp(52px,15vw,78px)}
+      .footer-top{grid-template-columns:1fr 1fr}.footer-brand{grid-column:1/3}.footer-bottom{flex-direction:column}
+    }
+
+    @media (max-width:480px){
+      .brand-text{display:none}
+      .hero-title{font-size:clamp(51px,15.8vw,70px)}
+      .hero-card{height:450px;border-radius:130px 130px 22px 22px}.hero-stamp{width:104px;height:104px}.hero-stamp strong{font-size:16px}
+      .hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%;min-width:0;padding:0 14px;font-size:10px}
+      .menu-row{grid-template-columns:32px 1fr}.menu-tag{grid-column:2/3;justify-self:start}.menu-desc{grid-column:2/3}.menu-index{align-self:start;padding-top:5px}
+      .feature-gallery{grid-template-rows:290px 150px;gap:9px}.craft-points{grid-template-columns:1fr}.story-visual{min-height:430px}
+      .branch-tabs{grid-template-columns:1fr}.branch-tab span{display:none}.branch-card{min-height:400px}.branch-actions{flex-direction:column}.branch-actions .button{width:100%}
+      .social-right{align-items:flex-start}.social-arrow{width:54px;height:54px;flex:0 0 54px}.social-handle{font-size:21px}
+      .footer-top{grid-template-columns:1fr}.footer-brand{grid-column:auto}.footer-col{padding-top:8px}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+      [data-reveal]{opacity:1;transform:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <img class="loader-logo" src="assets/logo.webp" alt="">
+      <div class="loader-copy">Lezzeti sokağa taşıyoruz</div>
+      <div class="loader-track"><div class="loader-bar"></div></div>
+    </div>
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="header">
+    <nav class="nav" aria-label="Ana menü">
+      <a class="brand" href="#top" aria-label="Kızıl Sakal Sandviç ana sayfa">
+        <img src="assets/logo.webp" alt="Kızıl Sakal Sandviç logosu">
+        <span class="brand-text"><strong>KIZIL SAKAL</strong><span>Sandviç · Köfte · Döner</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#menu">Menü</a>
+        <a href="#hikaye">Hikâye</a>
+        <a href="#subeler">Şubeler</a>
+        <a href="https://www.instagram.com/kizilsakalsandvic/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <a class="nav-cta" href="#subeler">
+        Şubeni Bul
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="menu-toggle" aria-label="Menüyü aç" aria-expanded="false"><span></span><span></span></button>
+    </nav>
+  </header>
+
+  <div class="mobile-panel" aria-hidden="true">
+    <a href="#menu">Menü</a>
+    <a href="#hikaye">Hikâye</a>
+    <a href="#subeler">Şubeler</a>
+    <a href="https://www.instagram.com/kizilsakalsandvic/" target="_blank" rel="noopener">Instagram</a>
+    <div class="mobile-meta"><span>Kadıköy · Ataşehir<br>Bursa · Eskişehir</span><span>Sandviç · Köfte<br>Döner</span></div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow" data-reveal>MasterChef 2021 şampiyonu Eren Kaşıkçı'nın imzasıyla</div>
+          <h1 class="hero-title" data-reveal data-reveal-delay="1">Sıcak ekmek.<em>Gerçek ateş.</em>İyi sandviç.</h1>
+          <p class="hero-copy" data-reveal data-reveal-delay="2">Sandviç, köfte ve döner; her gün taze hazırlanan ekmek, iyi malzeme ve net reçetelerle tezgâhtan çıkar.</p>
+          <div class="hero-actions" data-reveal data-reveal-delay="3">
+            <a class="button dark" href="#menu">Menüye Bak</a>
+            <a class="button" href="#subeler">En Yakın Şube</a>
+          </div>
+          <div class="hero-note" data-reveal data-reveal-delay="3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></svg>
+            Kadıköy · Ataşehir · Bursa · Eskişehir
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Tiftik etli Kızıl Sakal sandviçi">
+          <div class="hero-disc"></div>
+          <figure class="hero-card" id="heroCard">
+            <img src="assets/hero.webp" alt="Tiftik etli sandviç" fetchpriority="high">
+          </figure>
+          <div class="hero-stamp"><div><strong>TAZE<br>EKMEK</strong><span>Gün Boyu Sıcak</span></div></div>
+          <div class="hero-number">Sandviç · Köfte · Döner</div>
+        </div>
+      </div>
+      <div class="scroll-hint"><i></i> aşağı kaydır</div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <div class="ticker-item"><span>SANDVİÇ</span><i class="ticker-dot"></i><span>KÖFTE</span><i class="ticker-dot"></i><span>ODUN ATEŞİNDE DÖNER</span><i class="ticker-dot"></i><span>SICAK EKMEK</span><i class="ticker-dot"></i><span>KIZIL SOSLAR</span><i class="ticker-dot"></i></div>
+        <div class="ticker-item"><span>SANDVİÇ</span><i class="ticker-dot"></i><span>KÖFTE</span><i class="ticker-dot"></i><span>ODUN ATEŞİNDE DÖNER</span><i class="ticker-dot"></i><span>SICAK EKMEK</span><i class="ticker-dot"></i><span>KIZIL SOSLAR</span><i class="ticker-dot"></i></div>
+      </div>
+    </div>
+
+    <section class="menu-section" id="menu">
+      <div class="section-shell">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker" data-reveal>Tezgâhtan çıkanlar</div>
+            <h2 class="section-title" data-reveal data-reveal-delay="1">Kısa menü.<br>Net lezzet.</h2>
+          </div>
+          <p class="section-intro" data-reveal data-reveal-delay="2">Şubeye göre ürün ve fiyatlar değişebilir. Burada markanın öne çıkan sandviç, köfte ve dönerlerini görebilirsin.</p>
+        </div>
+
+        <div class="menu-tabs" data-reveal>
+          <button class="menu-tab active" data-filter="all">Tümü</button>
+          <button class="menu-tab" data-filter="sandvic">Sandviç</button>
+          <button class="menu-tab" data-filter="doner">Döner</button>
+          <button class="menu-tab" data-filter="kofte">Köfte</button>
+        </div>
+
+        <div class="menu-list" data-reveal data-reveal-delay="1">
+          <article class="menu-row" data-category="sandvic">
+            <span class="menu-index">01</span>
+            <strong class="menu-name">Tiftik Ekmek</strong>
+            <span class="menu-desc">Tiftik dana kaburga, ızgara mevsim sebzeleri, mor lahana turşusu, marul ve acı mayonez.</span>
+            <span class="menu-tag">İmza</span>
+          </article>
+          <article class="menu-row" data-category="sandvic">
+            <span class="menu-index">02</span>
+            <strong class="menu-name">Kızıl Sandviç</strong>
+            <span class="menu-desc">Kuzu sarma, patlıcan ezmesi, göbek marul, sumak ve mayonez.</span>
+            <span class="menu-tag">Klasik</span>
+          </article>
+          <article class="menu-row" data-category="doner">
+            <span class="menu-index">03</span>
+            <strong class="menu-name">Kızıl Döner Ekmek</strong>
+            <span class="menu-desc">Et döner, patlıcan ezmesi, göbek marul, isot ve mayonez.</span>
+            <span class="menu-tag">Odun Ateşi</span>
+          </article>
+          <article class="menu-row" data-category="kofte">
+            <span class="menu-index">04</span>
+            <strong class="menu-name">Cheddarlı Köfte Ekmek</strong>
+            <span class="menu-desc">Köfte, karamelize havuç, soğan turşusu, marul ve cheddar sos.</span>
+            <span class="menu-tag">Doyurucu</span>
+          </article>
+          <article class="menu-row" data-category="doner">
+            <span class="menu-index">05</span>
+            <strong class="menu-name">Baba Döner</strong>
+            <span class="menu-desc">Bol porsiyon et döner, patates kızartması, domates ve çubuk turşu.</span>
+            <span class="menu-tag">Baba Boy</span>
+          </article>
+          <article class="menu-row" data-category="doner">
+            <span class="menu-index">06</span>
+            <strong class="menu-name">Kızıl Tavuk Döner</strong>
+            <span class="menu-desc">Tavuk döner, marul, mor lahana turşusu, salatalık turşusu ve kokteyl sos.</span>
+            <span class="menu-tag">Tavuk</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-stage">
+      <div class="feature-grid">
+        <div class="feature-copy">
+          <div class="section-kicker" data-reveal>İşin özü</div>
+          <h2 class="feature-title" data-reveal data-reveal-delay="1">Ekmek sıcak.<br>Et <span>ateşte.</span></h2>
+          <p data-reveal data-reveal-delay="2">Kızıl Sakal'ın işi gösterişten önce hazırlıkta başlar: gün içinde tazelenen ekmekler, odun ateşinde döner ve her ürün için ayrı kurulan sos dengesi.</p>
+          <div class="craft-points" data-reveal data-reveal-delay="3">
+            <div class="craft-point"><strong>30 dk</strong><span>Taze ekmek ritmi</span></div>
+            <div class="craft-point"><strong>Odun ateşi</strong><span>Dönerin karakteri</span></div>
+            <div class="craft-point"><strong>4 şehir</strong><span>Aynı reçete disiplini</span></div>
+            <div class="craft-point"><strong>Tek amaç</strong><span>İyi bir lokma</span></div>
+          </div>
+        </div>
+        <div class="feature-gallery" data-reveal>
+          <figure class="feature-image"><img src="assets/bbq.webp" alt="BBQ tavuklu sandviç" loading="lazy"><figcaption class="photo-label">BBQ Tavuk</figcaption></figure>
+          <figure class="feature-image"><img src="assets/menu2.webp" alt="Etli sandviç" loading="lazy"><figcaption class="photo-label">Odun Ateşinde Döner</figcaption></figure>
+          <figure class="feature-image"><img src="assets/green.webp" alt="Kızıl Sakal sandviçi" loading="lazy"><figcaption class="photo-label">Günlük Hazırlık</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-section" id="hikaye">
+      <div class="section-shell story-grid">
+        <div class="story-visual" data-reveal>
+          <figure class="story-main"><img src="assets/interior.webp" alt="Kızıl Sakal Sandviç Kadıköy iç mekânı" loading="lazy"></figure>
+          <figure class="story-small"><img src="assets/mural.webp" alt="Kızıl Sakal duvar çizimi" loading="lazy"></figure>
+          <div class="story-mark">ŞEFTEN<br>SOKAĞA</div>
+        </div>
+        <div class="story-copy">
+          <div class="section-kicker" data-reveal>Kızıl Sakal'ın mutfağı</div>
+          <h2 class="section-title" data-reveal data-reveal-delay="1">Şampiyonluk kupada kaldı.<br>İş tezgâhta devam ediyor.</h2>
+          <p data-reveal data-reveal-delay="2">Eren Kaşıkçı'nın MasterChef 2021 yolculuğundan sonra kurduğu Kızıl Sakal; şef reçetelerini günlük, hızlı ve ulaşılabilir sokak lezzetlerine taşıyor.</p>
+          <blockquote class="quote" data-reveal data-reveal-delay="3">“Lezzeti sokağa taşıyoruz.”</blockquote>
+          <div class="quote-credit" data-reveal data-reveal-delay="3">Kızıl Sakal</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="branch-section" id="subeler">
+      <div class="section-shell">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker" data-reveal>Şubeler</div>
+            <h2 class="section-title" data-reveal data-reveal-delay="1">Lezzet artık<br>dört şehirde.</h2>
+          </div>
+          <p class="section-intro" data-reveal data-reveal-delay="2">Adres ve iletişim bilgileri için şubeni seç. Gitmeden önce telefonla çalışma saatlerini teyit edebilirsin.</p>
+        </div>
+
+        <div class="branch-layout" data-reveal>
+          <div class="branch-tabs" role="tablist" aria-label="Şubeler">
+            <button class="branch-tab active" data-branch="kadikoy" role="tab" aria-selected="true"><strong>Kadıköy</strong><span>İstanbul</span><i></i></button>
+            <button class="branch-tab" data-branch="atasehir" role="tab" aria-selected="false"><strong>Ataşehir</strong><span>İstanbul</span><i></i></button>
+            <button class="branch-tab" data-branch="bursa" role="tab" aria-selected="false"><strong>Nilüfer</strong><span>Bursa</span><i></i></button>
+            <button class="branch-tab" data-branch="eskisehir" role="tab" aria-selected="false"><strong>Batıkent</strong><span>Eskişehir</span><i></i></button>
+          </div>
+
+          <div class="branch-card" aria-live="polite">
+            <div>
+              <div class="branch-no" id="branchNo">Şube 01 · İstanbul</div>
+              <div class="branch-city" id="branchCity">Kadıköy</div>
+            </div>
+            <div class="branch-bottom">
+              <div>
+                <div class="branch-address" id="branchAddress">Caferağa Mahallesi, Sakız Gülü Sokak No:22/A, Kadıköy / İstanbul</div>
+                <a class="branch-phone" id="branchPhone" href="tel:+905010171760">0501 017 17 60</a>
+              </div>
+              <div class="branch-actions">
+                <a class="button light" id="branchMap" href="https://www.google.com/maps/search/?api=1&query=K%C4%B1z%C4%B1l+Sakal+Sandvi%C3%A7+Kad%C4%B1k%C3%B6y" target="_blank" rel="noopener">Yol Tarifi</a>
+                <a class="button red" id="branchCall" href="tel:+905010171760">Şubeyi Ara</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="social-strip">
+      <div class="social-inner">
+        <h2 class="social-title" data-reveal>Tezgâhın<br>arkasını gör.</h2>
+        <div class="social-right" data-reveal data-reveal-delay="1">
+          <div><div class="section-kicker" style="color:#fff;margin-bottom:8px">Instagram</div><div class="social-handle">@kizilsakalsandvic</div></div>
+          <a class="social-arrow" href="https://www.instagram.com/kizilsakalsandvic/" target="_blank" rel="noopener" aria-label="Instagram hesabını aç">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 19 19 5M8 5h11v11"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="assets/logo.webp" alt="Kızıl Sakal Sandviç">
+        <p>Sandviç, köfte ve döner. Kadıköy, Ataşehir, Bursa ve Eskişehir şubelerinde.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Keşfet</h4>
+        <a href="#menu">Menü</a>
+        <a href="#hikaye">Hikâye</a>
+        <a href="#subeler">Şubeler</a>
+      </div>
+      <div class="footer-col">
+        <h4>Takip Et</h4>
+        <a href="https://www.instagram.com/kizilsakalsandvic/" target="_blank" rel="noopener">Instagram</a>
+        <a href="tel:+905010171760">Kadıköy</a>
+        <a href="tel:+905315234945">Bursa</a>
+      </div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 Kızıl Sakal Sandviç</span><span>Sandviç · Köfte · Döner</span></div>
+  </footer>
+
+  <script>
+    const body = document.body;
+    const header = document.getElementById('header');
+    const menuToggle = document.querySelector('.menu-toggle');
+    const mobilePanel = document.querySelector('.mobile-panel');
+
+    window.addEventListener('load', () => {
+      window.setTimeout(() => document.querySelector('.loader').classList.add('done'), 450);
+    });
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 32);
+    }, {passive:true});
+
+    menuToggle.addEventListener('click', () => {
+      const open = body.classList.toggle('menu-open');
+      menuToggle.setAttribute('aria-expanded', String(open));
+      mobilePanel.setAttribute('aria-hidden', String(!open));
+    });
+    document.querySelectorAll('.mobile-panel a').forEach(link => link.addEventListener('click', () => {
+      body.classList.remove('menu-open');
+      menuToggle.setAttribute('aria-expanded','false');
+      mobilePanel.setAttribute('aria-hidden','true');
+    }));
+
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -40px'});
+    document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+
+    const heroCard = document.getElementById('heroCard');
+    const heroVisual = document.querySelector('.hero-visual');
+    if(matchMedia('(pointer:fine)').matches && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+      heroVisual.addEventListener('mousemove', event => {
+        const rect = heroVisual.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - .5;
+        const y = (event.clientY - rect.top) / rect.height - .5;
+        heroCard.style.transform = `rotate(${3 + x * 2.2}deg) translate3d(${x * 12}px,${y * 10}px,0)`;
+      });
+      heroVisual.addEventListener('mouseleave', () => heroCard.style.transform = 'rotate(3deg) translate3d(0,0,0)');
+    }
+
+    const tabs = document.querySelectorAll('.menu-tab');
+    const menuRows = document.querySelectorAll('.menu-row');
+    tabs.forEach(tab => tab.addEventListener('click', () => {
+      tabs.forEach(item => item.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      menuRows.forEach(row => row.classList.toggle('hidden', filter !== 'all' && row.dataset.category !== filter));
+    }));
+
+    const branches = {
+      kadikoy:{no:'Şube 01 · İstanbul',city:'Kadıköy',address:'Caferağa Mahallesi, Sakız Gülü Sokak No:22/A, Kadıköy / İstanbul',phone:'0501 017 17 60',tel:'+905010171760',map:'https://www.google.com/maps/search/?api=1&query=K%C4%B1z%C4%B1l+Sakal+Sandvi%C3%A7+Kad%C4%B1k%C3%B6y'},
+      atasehir:{no:'Şube 02 · İstanbul',city:'Ataşehir',address:'Barbaros Mahallesi, Begonya Sokak, Deluxia Palace No:9/A, Ataşehir / İstanbul',phone:'0537 946 09 71',tel:'+905379460971',map:'https://www.google.com/maps/search/?api=1&query=K%C4%B1z%C4%B1l+Sakal+Sandvi%C3%A7+Ata%C5%9Fehir'},
+      bursa:{no:'Şube 03 · Bursa',city:'Nilüfer',address:'Ataevler Mahallesi, Nilüfer Hatun Caddesi, E Blok No:113 E/C, Nilüfer / Bursa',phone:'0531 523 49 45',tel:'+905315234945',map:'https://www.google.com/maps/search/?api=1&query=K%C4%B1z%C4%B1l+Sakal+Sandvi%C3%A7+Nil%C3%BCfer+Bursa'},
+      eskisehir:{no:'Şube 04 · Eskişehir',city:'Batıkent',address:'Batıkent Mahallesi, Çamören Sokak No:7/A, Tepebaşı / Eskişehir',phone:'0533 665 26 88',tel:'+905336652688',map:'https://www.google.com/maps/search/?api=1&query=K%C4%B1z%C4%B1l+Sakal+Sandvi%C3%A7+Bat%C4%B1kent+Eski%C5%9Fehir'}
+    };
+    const branchTabs = document.querySelectorAll('.branch-tab');
+    const branchNo = document.getElementById('branchNo');
+    const branchCity = document.getElementById('branchCity');
+    const branchAddress = document.getElementById('branchAddress');
+    const branchPhone = document.getElementById('branchPhone');
+    const branchMap = document.getElementById('branchMap');
+    const branchCall = document.getElementById('branchCall');
+    branchTabs.forEach(tab => tab.addEventListener('click', () => {
+      const data = branches[tab.dataset.branch];
+      branchTabs.forEach(item => {item.classList.remove('active');item.setAttribute('aria-selected','false')});
+      tab.classList.add('active');tab.setAttribute('aria-selected','true');
+      [branchNo,branchCity,branchAddress,branchPhone].forEach(el => {el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:380,easing:'cubic-bezier(.2,.72,.18,1)'})});
+      branchNo.textContent=data.no;
+      branchCity.textContent=data.city;
+      branchAddress.textContent=data.address;
+      branchPhone.textContent=data.phone;
+      branchPhone.href=`tel:${data.tel}`;
+      branchCall.href=`tel:${data.tel}`;
+      branchMap.href=data.map;
+    }));
+  </script>
+</body>
+</html>
